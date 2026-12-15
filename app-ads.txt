@@ -1,0 +1,3 @@
+# UMBRA: Golge Terzisi (com.umbragame.golgeterzisi) - Google AdMob app-ads.txt
+# AdMob panelinizdeki (AdMob -> Uygulamalar -> Tum uygulamalar -> app-ads.txt) kendi pub-XXXXXXXXXXXXXXXX numaranizi asagiya yazin:
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
