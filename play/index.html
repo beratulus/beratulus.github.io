@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>UMBRA: Shadow Tailor</title>
+  <script src="https://www.youtube.com/game_api/v1"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="worldBackdrop" class="world-backdrop"></div>
+  <div class="world-vignette"></div>
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Ornate Persistent Header -->
+    <header class="top-bar">
+      <div id="brandHome" class="brand" role="button" tabindex="0" aria-label="Ana Menüye Dön">
+        <div class="brand-icon">◐</div>
+        <div>
+          <div id="brandTitleText" class="brand-title">UMBRA: GÖLGE TERZİSİ</div>
+          <div id="topSubTitle" class="brand-sub">Astral Tapınak • 12 Dünya • 360 Bölüm</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnTopCosmetics" class="icon-btn" type="button" aria-label="Kozmetikler / Cosmetics">
+          <span>🎨</span>
+        </button>
+        <button id="btnLang" class="icon-btn" type="button" aria-label="Dil / Language">
+          <span id="langBadgeText">🌐 TR</span>
+        </button>
+        <button id="btnRules" class="icon-btn" type="button" aria-label="Kurallar">
+          <span>?</span><span id="btnRulesLabel">Kurallar</span>
+        </button>
+        <button id="btnMusic" class="icon-btn" type="button" aria-label="Zen Müziği">
+          <span id="musicIcon">🎵</span>
+        </button>
+        <button id="btnSound" class="icon-btn active-toggle" type="button" aria-label="Ses Efektleri">
+          <span id="soundIcon">🔊</span>
+        </button>
+        <button id="btnSettings" class="icon-btn" type="button" aria-label="Ayarlar">⚙️</button>
+      </div>
+    </header>
+
+    <!-- ==================== VIEW 1: ILLUSTRATED MAIN MENU ==================== -->
+    <section id="viewMenu" class="view-screen active">
+      <div class="hero-showcase">
+        <img
+          id="heroArtImg"
+          class="hero-art-img"
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+          alt="UMBRA Kadim Güneş Tutulması Tapınağı"
+        />
+        <div class="hero-gradient-overlay"></div>
+
+        <!-- Rotating Sacred Astrolabe SVG -->
+        <svg class="hero-astrolabe" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <circle cx="100" cy="100" r="92" stroke="#ffd984" stroke-width="1" stroke-dasharray="4 6" />
+          <circle cx="100" cy="100" r="74" stroke="#ffd984" stroke-width="1.2" opacity="0.7" />
+          <polygon points="100,16 118,82 184,100 118,118 100,184 82,118 16,100 82,82" stroke="#ffd984" stroke-width="0.9" opacity="0.55" />
+          <circle cx="100" cy="100" r="46" stroke="#ffd984" stroke-width="1" stroke-dasharray="10 5" />
+        </svg>
+
+        <div class="hero-content">
+          <div id="heroCrownSub" class="crown-subtitle">✦ Kadim Işık ve Gölge Bulmacası ✦</div>
+          <h1 class="menu-main-title">UMBRA</h1>
+          <p id="heroTagline" class="menu-tagline">
+            Işık huzmelerini kes, döner prizma aynalarla bük, yarı gölgeleri kesiştir ve on iki kadim tapınağın 360 mührünü karanlıkla dokuyarak uyandır.
+          </p>
+          <div class="progress-pill-row">
+            <span id="menuStarsPill" class="stat-pill">🌕 0 / 1080 Küre</span>
+            <span id="menuSolvedPill" class="stat-pill">✦ 0 / 360 Bölüm</span>
+            <span id="menuStreakPill" class="stat-pill">🔥 Günlük: 0</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="btnContinuePlay" class="hero-play-btn" type="button">
+        <div>
+          <div id="heroPlayTitle" class="hero-play-title">▶ Sefer Moduna Başla</div>
+          <div id="continueLabel" class="hero-play-sub">Kumtaşı Tapınağı • Bölüm 1</div>
+        </div>
+        <div class="hero-eclipse-seal">→</div>
+      </button>
+
+      <div class="menu-two-col">
+        <button id="btnOpenWorlds" class="menu-card-btn" type="button">
+          <div id="cardWorldsTitle" class="menu-card-title">✦ Dünya Haritası</div>
+          <div id="cardWorldsDesc" class="menu-card-desc">12 sanatsal tapınak dünyası ve 360 doğrulanmış optik bulmaca</div>
+        </button>
+
+        <button id="btnDailyMode" class="menu-card-btn" type="button">
+          <div id="cardDailyTitle" class="menu-card-title">◐ Günlük Tutulma</div>
+          <div id="dailyCardDesc" class="menu-card-desc">Bugüne özel üretilen yeni tutulma bulmacasını çöz</div>
+        </button>
+
+        <button id="btnOpenEditor" class="menu-card-btn" type="button">
+          <div id="cardEditorTitle" class="menu-card-title">❖ Bölüm Atölyesi</div>
+          <div id="cardEditorDesc" class="menu-card-desc">Kendi tapınak bulmacanı inşa et, canlı test et ve paylaş</div>
+        </button>
+
+        <button id="btnOpenAchievements" class="menu-card-btn" type="button">
+          <div id="cardAchTitle" class="menu-card-title">♛ Başarımlar</div>
+          <div id="achCardDesc" class="menu-card-desc">Kazanılan nişanlar ve gölge ustası istatistiklerin</div>
+        </button>
+
+        <button id="btnOpenCosmetics" class="menu-card-btn" type="button" style="grid-column: 1 / -1;">
+          <div id="cardCosmeticsTitle" class="menu-card-title">🎨 Tapınak Kozmetikleri</div>
+          <div id="cardCosmeticsDesc" class="menu-card-desc">Ödüllü reklamla Ay Gümüşü, Zümrüt Yeşim, Kızıl Tutulma ve Yıldız Tozu ışık temalarını aç</div>
+        </button>
+      </div>
+
+      <div class="menu-legal-footer">
+        <span id="legalVersionText">UMBRA: Gölge Terzisi • v1.3.0 (12 Tapınak • 360 Bölüm)</span>
+        <button id="btnMenuPrivacy" class="legal-link-btn" type="button">🔒 Gizlilik Politikası &amp; Veri Güvenliği</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ILLUSTRATED WORLD MAP ==================== -->
+    <section id="viewWorlds" class="view-screen">
+      <div class="section-header">
+        <button id="btnBackFromWorlds" class="icon-btn" type="button">← Ana Menü</button>
+        <h2 id="worldsHeaderTitle" class="section-title">Tapınak Haritası</h2>
+        <span id="mapTotalOrbs" class="stat-pill">🌕 0/1080</span>
+      </div>
+      <div id="worldQuickNav" class="world-filter-bar" aria-label="Tapınak Filtresi"></div>
+      <div id="worldsContainer" class="worlds-list"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: 2.5D TACTILE GAMEPLAY ==================== -->
+    <section id="viewGame" class="view-screen">
+      <div class="game-nav-row">
+        <div style="display:flex;gap:6px;">
+          <button id="btnGameToMenu" class="icon-btn" type="button">← Menü</button>
+          <button id="btnGameToMap" class="icon-btn" type="button">🗺️ Harita</button>
+          <button id="btnBackToEditor" class="icon-btn" type="button" style="display:none;">🛠️ Atölyeye Dön</button>
+        </div>
+        <span id="worldTagBadge" class="world-tag">1. Dünya: Kumtaşı Tapınağı</span>
+      </div>
+
+      <nav id="levelStrip" class="level-strip" aria-label="Bölümler"></nav>
+      <div id="dailyCalendarStrip" class="daily-cal-strip" aria-label="Günlük Tutulma Takvimi"></div>
+
+      <div class="info-card">
+        <div class="info-header">
+          <h2 id="levelTitle" class="level-heading">Bölüm 1: İlk Gölge</h2>
+          <div class="stats-row">
+            <span id="moveBadge" class="badge">Hamle: 0 / İdeal: 1</span>
+            <span id="moonBadge" class="badge">🌙 0/2</span>
+            <span id="eclipseBadge" class="badge" style="display:none;">🌑 0/1</span>
+            <span id="sunBadge" class="badge">☀️ 0/0</span>
+            <span id="gateBadge" class="badge" style="display:none;">⛩ Kapalı</span>
+          </div>
+        </div>
+        <p id="lessonText" class="lesson-text"></p>
+      </div>
+
+      <main class="board-wrapper">
+        <div id="canvasContainer" class="canvas-box">
+          <canvas id="gameCanvas"></canvas>
+        </div>
+        <div id="feedbackBar" class="feedback-bar">
+          Fenerleri rayda kaydırın veya altın işlemeli taşları/aynaları seçip sürükleyin.
+        </div>
+      </main>
+
+      <div class="controls-row">
+        <button id="btnUndo" class="ctrl-btn" type="button" disabled>↩ Geri Al</button>
+        <button id="btnReset" class="ctrl-btn" type="button">↻ Sıfırla</button>
+        <button id="btnHint" class="ctrl-btn hint-btn" type="button">💡 İpucu</button>
+      </div>
+
+      <footer class="legend-strip">
+        <span class="legend-item"><span class="swatch" style="background:linear-gradient(135deg,#efd199,#b88742);border:1.5px solid #fff1c2;"></span><span id="legMovable">Hareketli Sütun</span></span>
+        <span class="legend-item"><span class="swatch" style="background:linear-gradient(135deg,#666d7d,#383f4d);border:1.5px solid #9aa4b8;"></span><span id="legFixed">Sabit Monolit</span></span>
+        <span class="legend-item"><span class="swatch" style="background:linear-gradient(135deg,#3a4c73,#1d2740);border:1.5px solid #ffd97d;border-radius:50%;"></span><span id="legRotary">🔄 Döner Ayna (90°)</span></span>
+        <span class="legend-item"><span class="swatch" style="background:linear-gradient(135deg,#87ecff,#3993bc);border:1.5px solid #e0fbff;"></span><span id="legGlass">Kristal Cam</span></span>
+        <span class="legend-item"><span class="swatch" style="background:linear-gradient(135deg,#fff3c4,#5ce6ff);border:1.5px solid #ffffff;"></span><span id="legSplitter">🔀 Bölücü</span></span>
+        <span class="legend-item"><span class="swatch" style="background:linear-gradient(135deg,#ff9f1c,#00e5ff);border:1.5px solid #ffffff;"></span><span id="legFilter">🟠/🔵 Filtre</span></span>
+        <span class="legend-item"><span class="swatch" style="background:#1c2b42;border:1px solid #f5c45e;"></span><span id="legMoon">🌙 Hilal</span></span>
+        <span class="legend-item"><span class="swatch" style="background:#120d24;border:1px solid #c79bff;"></span><span id="legEclipse">🌑 Çift Hilal</span></span>
+        <span class="legend-item"><span class="swatch" style="background:#fff4d6;border:1px solid #f5a623;"></span><span id="legSun">☀️ Güneş</span></span>
+      </footer>
+    </section>
+
+    <!-- ==================== VIEW 4: LEVEL STUDIO ==================== -->
+    <section id="viewEditor" class="view-screen">
+      <div class="section-header">
+        <button id="btnBackFromEditor" class="icon-btn" type="button">← Ana Menü</button>
+        <h2 id="editorHeaderTitle" class="section-title">Bölüm Atölyesi</h2>
+        <div style="display:flex;gap:5px;">
+          <button id="btnSize4" class="icon-btn active-toggle" type="button">4x4</button>
+          <button id="btnSize5" class="icon-btn" type="button">5x5</button>
+          <button id="btnSize6" class="icon-btn" type="button">6x6</button>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <p id="editorIntroText" class="lesson-text">
+          Aşağıdan bir taş, döner ayna veya mühür seçip ızgara karelerine (fener için dış ray yuvalarına) dokunun. Hazır olduğunda <strong>▶ Test Et</strong> ile bulmacanı canlı oyna!
+        </p>
+        <div id="editorPalette" class="palette-grid"></div>
+      </div>
+
+      <div class="board-wrapper">
+        <div id="editorCanvasBox" class="canvas-box">
+          <canvas id="editorCanvas"></canvas>
+        </div>
+        <div id="editorVerifyBanner" class="editor-verify-banner">
+          <span id="editorVerifyText">🔒 Paylaşım için Doğrulanmadı — Önce ▶ Test Et ile çözün</span>
+        </div>
+        <div id="editorStatus" class="feedback-bar">
+          Dış ray yuvalarına dokunarak fener ekleyin, avluya sütun ve mühür dizin.
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <button id="btnEditorClear" class="ctrl-btn" type="button">🗑️ Temizle</button>
+        <button id="btnEditorShare" class="ctrl-btn" type="button">📋 Kod / Paylaş</button>
+        <button id="btnEditorPlay" class="ctrl-btn" type="button" style="background:linear-gradient(180deg,#ffe08d 0%,#cf8722 100%);color:#101726;border-top-color:#fff8df;">▶ Test Et</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: ACHIEVEMENTS ==================== -->
+    <section id="viewAchievements" class="view-screen">
+      <div class="section-header">
+        <button id="btnBackFromAch" class="icon-btn" type="button">← Ana Menü</button>
+        <h2 id="achHeaderTitle" class="section-title">Nişanlar & İstatistikler</h2>
+        <span id="achCountBadge" class="stat-pill">0 / 18</span>
+      </div>
+
+      <div class="info-card">
+        <div class="progress-pill-row" style="justify-content:space-around;">
+          <span id="statTotalMoves" class="stat-pill">Toplam Hamle: 0</span>
+          <span id="statPerfects" class="stat-pill">3 Küreli Bölüm: 0</span>
+          <span id="statDailyWins" class="stat-pill">Günlük Zafer: 0</span>
+        </div>
+      </div>
+
+      <div id="achGrid" class="ach-grid"></div>
+    </section>
+  </div>
+
+  <!-- ==================== RULES MODAL ==================== -->
+  <div id="rulesModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="modal-card">
+      <h2 id="rulesTitle" class="modal-title">✦ Tapınak Kuralları ✦</h2>
+      <div id="rulesListContainer" class="rule-list">
+        <div class="rule-item">
+          <strong>1. Işık Mücevheri Sayısı = Gölge Boyu:</strong> Sütunların üzerindeki parlayan mücevher sayısı (1, 2 veya 3), ışığın tam tersi yönünde kaç kare gölge düşeceğini belirler. Gölge bittiği anda güneş huzmesi yoluna devam eder.
+        </div>
+        <div class="rule-item">
+          <strong>2. Çapraz Aydınlatma & Tutulma Zinciri:</strong> Bir karenin üzerinde gölge olsa bile yandan gelen engelsiz ışık huzmesi gölgeyi siler. Başka bir sütunun gölgesi içinde kalan sütun veya ayna ise ışık alamadığı için çalışmaz.
+        </div>
+        <div class="rule-item">
+          <strong>3. 45° Prizma ve Döner Aynalar (2. Dünya):</strong> Kristal aynalar ışığı 90° kırar. Altın halkalı <strong>🔄 Döner Aynalar</strong> sürüklenmez; üzerlerine dokunduğunuzda oldukları yerde 90° dönerek ışığın yönünü değiştirir (1 hamle).
+        </div>
+        <div class="rule-item">
+          <strong>4. Kristal Cam & Çift Hilal (3. Dünya):</strong> Mavi Cam Sütunlar tek başına <em>yarı gölge</em> üretir; iki yarı gölge kesişirse tam gölge (🌙) olur. <strong>🌑 Çift Hilal</strong> ise en az bir taş gölgesi içeren iki yönlü kesişim (derin tutulma) ister.
+        </div>
+        <div class="rule-item">
+          <strong>5. Gölge Anahtarı ◈ &amp; Mekanik Kapı (4. Dünya):</strong> Turkuaz <strong>◈</strong> mührü tam gölgeyle örtüldüğü anda bronz çarklı kapılar zemine gömülerek ışığa geçit verir.
+        </div>
+        <div class="rule-item">
+          <strong>6. Bölücü Prizma, Dişli Fener &amp; Renk Filtreleri (5. Dünya):</strong> <strong>🔀 Bölücü Prizma</strong> ışığı hem düz geçirir hem 90° kırar. <strong>⚙️ Dişli Fenerler</strong> ters yönde senkronize kayar. <strong>🟠 Kehribar</strong> ve <strong>🔵 Camgöbeği</strong> filtreler kendi rengindeki Güneş'i yakar; ikisi kesişirse yeniden saf <strong>Beyaz Güneş</strong> doğar!
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btnCloseRules" class="primary-btn" type="button">Anladım, Oyna!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <h2 id="settingsTitle" class="modal-title">Ayarlar</h2>
+      <div class="setting-row">
+        <span id="lblSettingLang">Oyun Dili / Language</span>
+        <button id="btnToggleLangModal" class="icon-btn active-toggle" type="button">Türkçe (TR)</button>
+      </div>
+      <div class="setting-row">
+        <span id="lblSettingSfx">Ses Efektleri</span>
+        <button id="btnToggleSfxModal" class="icon-btn active-toggle" type="button">Açık</button>
+      </div>
+      <div class="setting-row">
+        <span id="lblSettingMusic">Astral Zen Müziği</span>
+        <button id="btnToggleMusicModal" class="icon-btn" type="button">Kapalı</button>
+      </div>
+      <div class="setting-row">
+        <span id="lblSettingParticles">Güneş Tozu & Şok Halkaları</span>
+        <button id="btnToggleParticles" class="icon-btn active-toggle" type="button">Yüksek</button>
+      </div>
+      <div class="setting-row">
+        <span id="lblSettingHaptics">Dokunsal Titreşim (Haptic)</span>
+        <button id="btnToggleHaptics" class="icon-btn active-toggle" type="button">Açık</button>
+      </div>
+      <div class="setting-row">
+        <span id="lblSettingContrast">Renk Körlüğü Sembol Modu</span>
+        <button id="btnToggleContrast" class="icon-btn" type="button">Kapalı</button>
+      </div>
+      <div class="setting-row">
+        <span id="lblSettingBackup">Bulut / Cihaz Kayıt Yedeği</span>
+        <button id="btnOpenBackup" class="icon-btn" type="button">☁️ Yedekle</button>
+      </div>
+      <div class="setting-row">
+        <span id="lblSettingPrivacy">Gizlilik ve Veri Güvenliği</span>
+        <button id="btnOpenPrivacy" class="icon-btn" type="button">🔒 İncele</button>
+      </div>
+      <div class="setting-row">
+        <span id="lblSettingReset">Kayıtlı İlerlemeyi Sıfırla</span>
+        <button id="btnResetProgress" class="icon-btn" type="button" style="color:#ffb4a8;">Sıfırla</button>
+      </div>
+      <div class="modal-actions">
+        <button id="btnCloseSettings" class="primary-btn" type="button">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PRIVACY & DATA SAFETY MODAL ==================== -->
+  <div id="privacyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="modal-card">
+      <h2 id="privacyTitle" class="modal-title">🔒 Gizlilik Politikası</h2>
+      <div id="privacyListContainer" class="rule-list">
+        <div class="rule-item">
+          <strong>1. Adil Reklam Politikası:</strong> 1. Tapınak (Kumtaşı Tapınağı, Bölüm 1–30) tamamen reklamsızdır. Sonraki 11 tapınakta (Bölüm 31–360) yalnızca 5 bölümde bir bölüm geçişinde kısa reklam, ayrıca yalnızca isteğinizle İpucu veya Kozmetik Paket açarken ödüllü reklam gösterilir.
+        </div>
+        <div class="rule-item">
+          <strong>2. Veri Güvenliği &amp; Reklam Köprüsü:</strong> Çevrimdışı web paketinde harici sunucuya kişisel veri gönderilmez. Google Play sürümünde Google AdMob SDK etkinleştirildiğinde reklam gösterimi ve dolandırıcılık önleme amacıyla cihaz reklam kimliği (Advertising ID) ve reklam etkileşim verisi Google gizlilik standartlarına (GDPR/UMP) uygun işlenebilir.
+        </div>
+        <div class="rule-item">
+          <strong>3. Yerel Kayıt, Yedekleme ve Silme Hakkı:</strong> İlerlemeniz, açılan kozmetikler ve tercihleriniz yalnızca cihaz belleğinde (<em>localStorage</em>) saklanır. <strong>Ayarlar → Kayıtlı İlerlemeyi Sıfırla</strong> ile tüm verileri anında silebilirsiniz.
+        </div>
+        <div class="rule-item">
+          <strong>4. Tüm Yaş Gruplarının Güvenliği:</strong> Oyun şiddet, kumar, sohbet veya zorunlu satın alma içermez; Google Play Kullanıcı Verileri ve Reklam politikalarıyla tam uyumludur.
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btnClosePrivacy" class="primary-btn" type="button">Tamam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SHARE / IMPORT MODAL ==================== -->
+  <div id="shareModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="modal-card">
+      <h2 id="shareTitle" class="modal-title">Bölüm Kodu Paylaş / Yükle</h2>
+      <p id="shareBodyText" class="modal-body">Bu kodu kopyalayıp paylaşabilir veya başka bir oyuncunun bölüm kodunu aşağıya yapıştırıp yükleyebilirsin:</p>
+      <textarea id="shareCodeBox" class="share-textarea" spellcheck="false"></textarea>
+      <div class="modal-actions">
+        <button id="btnCopyCode" class="secondary-btn" type="button">📋 Kopyala</button>
+        <button id="btnImportCode" class="primary-btn" type="button">📥 Kodu Yükle</button>
+        <button id="btnCloseShare" class="secondary-btn" type="button">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VICTORY MODAL ==================== -->
+  <div id="winModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+    <div class="modal-card">
+      <div id="winCrownSub" class="crown-subtitle" style="text-align:center;">✦ Mühürler Uyandı ✦</div>
+      <h2 id="winTitle" class="modal-title">Gölgeler Kusursuz!</h2>
+      <div id="winOrbs" class="orb-row">🌕 🌕 🌕</div>
+      <p id="winSummary" class="modal-body" style="text-align:center;"></p>
+      <div class="modal-actions">
+        <button id="btnInspect" class="secondary-btn" type="button">Tahtayı İncele</button>
+        <button id="btnShareVictory" class="secondary-btn" type="button">📤 Paylaş</button>
+        <button id="btnNextLevel" class="primary-btn" type="button">Sonraki Bölüm →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== COSMETICS COLLECTION MODAL ==================== -->
+  <div id="cosmeticsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cosmeticsTitle">
+    <div class="modal-card">
+      <h2 id="cosmeticsTitle" class="modal-title">🎨 Tapınak Kozmetikleri</h2>
+      <p id="cosmeticsSubText" class="modal-body" style="text-align:center;">
+        Kısa ödüllü reklam izleyerek kadim ışık huzmesi ve taş işlemelerini kalıcı olarak açabilirsin:
+      </p>
+      <div id="cosmeticsList" class="cosmetics-grid"></div>
+      <div class="modal-actions">
+        <button id="btnCloseCosmetics" class="primary-btn" type="button">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CLOUD / DEVICE BACKUP MODAL ==================== -->
+  <div id="backupModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
+    <div class="modal-card">
+      <h2 id="backupTitle" class="modal-title">☁️ Kayıt Yedeği</h2>
+      <p id="backupBodyText" class="modal-body">
+        Tüm 360 bölüm ilerlemeni, açtığın kozmetik paketleri ve günlük tutulma serini kopyalayıp saklayabilir veya başka bir cihazdan geri yükleyebilirsin:
+      </p>
+      <textarea id="backupCodeBox" class="share-textarea" spellcheck="false"></textarea>
+      <div class="modal-actions">
+        <button id="btnCopyBackup" class="secondary-btn" type="button">📋 Yedeği Kopyala</button>
+        <button id="btnRestoreBackup" class="primary-btn" type="button">📥 Geri Yükle</button>
+        <button id="btnCloseBackup" class="secondary-btn" type="button">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AD EXPERIENCE MODAL (INTERSTITIAL & REWARDED) ==================== -->
+  <div id="adModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adModalTitle" style="z-index: 95;">
+    <div class="modal-card">
+      <div class="ad-stage-box">
+        <span id="adTypeBadge" class="ad-badge-pill">REKLAM • AD</span>
+        <div style="font-size:34px;line-height:1;">🏛️✨</div>
+        <h2 id="adModalTitle" class="modal-title" style="font-size:17px;">Tapınak Sponsoru</h2>
+        <p id="adModalDesc" class="modal-body" style="font-size:12.4px;">
+          Ödülünüz hazırlanıyor... Reklam tamamlandığında otomatik açılacak.
+        </p>
+        <div class="ad-progress-track">
+          <div id="adProgressFill" class="ad-progress-fill"></div>
+        </div>
+        <div id="adCountdownLabel" style="font-size:11.8px;font-weight:800;color:var(--gold-2);">5 sn</div>
+      </div>
+      <div class="modal-actions">
+        <button id="btnCancelAd" class="secondary-btn" type="button">✕ Vazgeç</button>
+        <button id="btnFinishAd" class="primary-btn" type="button" disabled>Lütfen Bekleyin (5)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="toast-banner"></div>
+  <script src="./levels_part1.js"></script>
+  <script src="./levels_part2.js"></script>
+  <script src="./yt-bridge.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
